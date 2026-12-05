@@ -59,6 +59,7 @@ func main() {
 	}
 
 	var frequent1, frequent2, frequent3 int
+	var leastFrequent1, leastFrequent2, leastFrequent3 int
 
 	sort.Slice(rankings, func(i, j int) bool {
 		return rankings[i].Count > rankings[j].Count
@@ -74,8 +75,16 @@ func main() {
 	if len(rankings) > 2 {
 		frequent3 = rankings[2].Value
 	}
+	
+	leastFrequent1 = rankings[len(rankings)-1].Value
+	leastFrequent2 = rankings[len(rankings)-2].Value
+	leastFrequent3 = rankings[len(rankings)-3].Value
 
+	//pt1
 	fmt.Println(frequent1 * frequent2 * frequent3)
+
+	//pt2
+	fmt.Println(leastFrequent1 * leastFrequent2 *leastFrequent3)
 
 	if err := scanner.Err(); err != nil {
 		fmt.Println("Error reading file:", err)
